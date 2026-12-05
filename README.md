@@ -8,6 +8,7 @@
 
 An open-source, **100% self-hosted**, **closed 2-person** private messenger for **Windows, macOS & Linux (including Raspberry Pi 64-bit)**, powered by Signal's official post-quantum cryptography (**PQXDH** with Kyber-1024 / ML-KEM + **SPQR / Triple Ratchet**), an **encrypted local SQLite vault**, **2 MB** text messages, **1 GB** end-to-end encrypted streaming attachments (images, videos, any file), native OS notifications, 24/7 System Tray background mode, and a zero-knowledge **HTTPS/TLS Docker relay server**.
 
+> - **Step-by-Step Setup Guide (Server + App — START HERE!)**: **[SETUP-GUIDE.md](SETUP-GUIDE.md)** *(🇮🇹 [Guida Avvio Rapido](GUIDA-AVVIO.md))*
 > - **Complete Technical Documentation** (cryptography, one-time message keys, encrypted database, Port Forwarding vs. Docker Server, security): **[docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)** *(🇮🇹 [Versione Italiana](docs/DOCUMENTAZIONE-COMPLETA.md))*
 > - **macOS Installation & Build Guide**: **[MAC-SETUP.md](MAC-SETUP.md)** *(🇮🇹 [Guida in Italiano](ISTRUZIONI-MAC.md))*
 > - **Official Relay Image on Docker Hub**: **https://hub.docker.com/r/sladow324/ferbs-signal-relay**

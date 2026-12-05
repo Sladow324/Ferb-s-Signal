@@ -8,6 +8,7 @@
 
 Applicativo open-source di messaggistica privata **chiuso a 2 utenti** e **100% self-hosted** per **Windows, macOS e Linux (incluso Raspberry Pi 64-bit)**, basato sul protocollo ufficiale **Signal** con crittografia post-quantistica (**PQXDH** con Kyber-1024 / ML-KEM + **SPQR / Triple Ratchet**), database **SQLite cifrato**, messaggi fino a **2 MB**, allegati (immagini, video e qualsiasi file) in streaming E2EE fino a **1 GB**, notifiche native, System Tray 24/7 e relay zero-knowledge HTTPS/TLS su Docker.
 
+> - **Guida Passo-Passo (Server + Applicativo — INIZIA QUI!)**: **[GUIDA-AVVIO.md](GUIDA-AVVIO.md)** *(🌐 [English Setup Guide](SETUP-GUIDE.md))*
 > - **Documentazione completa** (crittografia, chiavi one-time, database, Port Forwarding vs Server Docker, sicurezza): **[docs/DOCUMENTAZIONE-COMPLETA.md](docs/DOCUMENTAZIONE-COMPLETA.md)**
 > - **Guida installazione su Mac**: **[ISTRUZIONI-MAC.md](ISTRUZIONI-MAC.md)**
 > - **Immagine Server su Docker Hub**: **https://hub.docker.com/r/sladow324/ferbs-signal-relay**
