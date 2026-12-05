@@ -1,0 +1,41 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+release/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+*.local.json
+*.bin
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# Encrypted local runtime vaults, backups & relay state
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.asigbackup
+signal-store*.json
+app-state*.json
+relay-state*.json
+vault-blobs*/
+relay-attachments*/
+relay-tls*/
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+Carica-su-GitHub.bat
+Ripara-e-Avvia.bat
+Pubblica-su-DockerHub.bat
+Reset-Storia-Pulita.bat

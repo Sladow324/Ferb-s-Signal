@@ -1,0 +1,49 @@
+name: Build Installers (Windows & macOS)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  package-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        shell: bash
+        run: |
+          git clone --depth=1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Windows installer & portable exe
+        run: npm run dist:win
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ferbs-Signal-Windows
+          path: |
+            apps/desktop/release/*.exe
+
+  package-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        shell: bash
+        run: |
+          git clone --depth=1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build macOS DMG
+        run: npm run dist:mac
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ferbs-Signal-macOS
+          path: |
+            apps/desktop/release/*.dmg

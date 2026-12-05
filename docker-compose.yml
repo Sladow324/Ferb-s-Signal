@@ -1,0 +1,18 @@
+services:
+  ferbs-signal-relay:
+    # Pulls the official multi-arch image from Docker Hub (amd64 + arm64)
+    image: sladow324/ferbs-signal-relay:latest
+    build:
+      context: .
+      dockerfile: apps/relay-server/Dockerfile
+    container_name: ferbs-signal-relay
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8787}:${PORT:-8787}"
+    volumes:
+      - ferbs-signal-data:/data
+
+volumes:
+  ferbs-signal-data:

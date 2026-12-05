@@ -1,0 +1,62 @@
+{
+  "name": "@app/desktop",
+  "version": "0.1.7",
+  "private": true,
+  "type": "module",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').copyFileSync('src/preload.cjs', 'dist/preload.cjs')\"",
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac"
+  },
+  "dependencies": {
+    "@app/crypto-node": "*",
+    "@app/relay-server": "*",
+    "@app/shared": "*"
+  },
+  "devDependencies": {
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.2"
+  },
+  "build": {
+    "appId": "it.ferbssignal.desktop",
+    "productName": "Ferb's Signal",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      {
+        "from": "../ui/dist",
+        "to": "ui-dist"
+      }
+    ],
+    "asarUnpack": [
+      "**/node_modules/@signalapp/**",
+      "assets/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.social-networking",
+      "target": [
+        "dmg"
+      ]
+    }
+  }
+}
