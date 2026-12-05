@@ -128,7 +128,55 @@ Apri **`Invito / Opzioni`** (in basso a sinistra):
 
 ---
 
-## Passo 5 — Risoluzione Rapida Problemi
+## Passo 5 — Guida Completa a Ogni Scheda, Campo e Pulsante dell'App
+
+### A. Schermata Iniziale (le 5 Schede)
+
+| Scheda | A cosa serve | Campi e significato di ciascuno |
+| :--- | :--- | :--- |
+| **`Ospita Server (PC)`** | Trasforma il tuo PC nel server HTTPS privato per entrambi gli utenti e ti fa entrare subito in chat. | • **Il tuo nome / Nome contatto**: i nomi visualizzati nella chat.<br>• **Tuo username / Tua password**: credenziali dell'Utente 1 (servono per accedere da tutti i tuoi dispositivi e per la chiave zero-knowledge di `vault-sync`).<br>• **Username amico / Password amico**: credenziali dell'Utente 2.<br>• **Porta TCP**: porta su cui ascolta il server (default `8787`, deve combaciare con il Port Forwarding del router).<br>• **Indirizzo pubblico / DDNS** *(opzionale)*: il tuo URL pubblico (`https://...`) inserito automaticamente nei codici invito.<br>• **HTTPS / TLS**: attiva la cifratura TLS integrata e genera l'Impronta SHA-256 (lascia spuntato). |
+| **`Accedi con Account`** | Serve per collegarsi a un server Docker già avviato oppure al PC Host dell'amico (o per collegare un tuo 2°/3° computer). | • **URL Server**: indirizzo completo del server (`https://<IP-o-dominio>:<porta>`).<br>• **Nome dispositivo**: etichetta libera per riconoscere questo computer (es. `PC Casa`, `MacBook`) nella lista dispositivi.<br>• **Username / Password**: le tue credenziali configurate sul server.<br>• **Impronta TLS SHA-256**: impronta del certificato server (`AA:BB:CC:...`) bloccata localmente per impedire attacchi MITM anche senza dominio/CA. |
+| **`Codice Invito`** | Accesso rapido alternativo tramite stringa `ASIG1:...` (usa token statico, senza creare username/password). | • **Codice Invito**: incolla il codice `ASIG1:...` copiato dal PC Host per compilare automaticamente URL, ID, token e Impronta TLS. |
+| **`Test Locale`** | Modalità di prova rapida sullo stesso PC (`127.0.0.1:8787`) aprendo due finestre affiancate senza rete esterna. | • **1. Avvia come Alice**: avvia un relay locale su `127.0.0.1:8787` e si collega come Utente 1.<br>• **2. Avvia come Bob**: si collega a `127.0.0.1:8787` come Utente 2. |
+| **`Backup`** | Ripristina tutta la tua identità cifrata (chiavi Signal, storico messaggi e allegati) su un computer nuovo senza dipendere dal server. | • **Password del backup**: la password (min 8 caratteri) usata quando hai esportato il file `.asigbackup`.<br>• **Importa Backup**: apre la finestra per selezionare e decifrare il file `.asigbackup`. |
+
+---
+
+### B. Schermata Chat Principale (Barra Laterale, Testata e Barra Messaggi)
+
+- **Barra Laterale Sinistra**:
+  - **Intestazione brand**: logo blu **"F"**, nome **Ferb's Signal** e targhetta versione (`v0.1.7`).
+  - **Stato connessione**: pallino verde (`Canale attivo`), giallo (riconnessione) o rosso (`Disconnesso`).
+  - **Scheda contatto**: nome del contatto, anello verde se online e anteprima ultimo messaggio.
+  - **Schede Sicurezza & Database**:
+    - **`PQXDH + SPQR`**: apre il **Numero di Sicurezza a 60 cifre** per verificare l'identità del contatto.
+    - **Riquadro SQLite**: mostra quanti messaggi e file sono salvati nel database locale cifrato.
+    - **Riquadro Dispositivi**: mostra quanti dispositivi sono collegati per te e per il contatto.
+    - **Riquadro TLS Pinning**: conferma che il pinning SHA-256 del certificato HTTPS è attivo.
+  - **`Server & Port Forwarding`** *(visibile solo sul PC che ospita il server)*: stato del server, tasto **`Ferma / Avvia`**, menu indirizzi rilevati, **`Copia Impronta TLS (SHA-256)`** e **`Copia Codice Invito`**.
+  - **Tasti in basso**: **`Invito / Opzioni`** (apre le impostazioni) e **`Riconnetti`** (forza la riconnessione immediata).
+- **Testata della Chat**:
+  - **Campanella**: attiva o silenzia al volo le notifiche di sistema.
+  - **`Copia Invito`** *(solo Host)*: copia il codice `ASIG1:...` negli appunti.
+  - **`Sicurezza`**: apre la finestra di confronto del Numero di Sicurezza a 60 cifre.
+- **Barra Messaggi e Icone di Stato**:
+  - **Graffetta**: seleziona immagini, video o qualsiasi file fino a **1 GB** (cifrato in streaming a blocchi da 1 MiB).
+  - **Casella testo**: messaggi fino a **2 MB** (`Invio` spedisce, `Shift + Invio` va a capo).
+  - **Icone stato**: rotellina = in invio · `✓` = arrivato al server · `✓✓` = consegnato al destinatario · `✓✓ blu` = letto · `!` = errore.
+
+---
+
+### C. Finestra Impostazioni (`Invito / Opzioni`)
+
+- **`Notifiche (Windows & macOS)`**: attiva/disattiva notifiche, scegli se mostrare l'anteprima del testo sulla schermata di blocco e clicca **`Invia notifica di prova`** per testarle subito.
+- **`Avvio & Background`**: attiva **`Avvia automaticamente all'accensione del PC`** per far partire l'app silenziosamente nella System Tray all'accensione.
+- **`Aggiornamenti Automatici (Windows & macOS)`**: mostra versione e modalità (`Git diretto` o `GitHub Releases`), campo opzionale **Token GitHub** (solo per repo private in modalità Releases), **`Controlla aggiornamenti`** e **`Scarica e Aggiorna`**.
+- **`Database & Backup Portabile`**: mostra il percorso esatto di `vault-default.sqlite`, tasto **`Apri Cartella Dati`**, campo password backup, spunta per includere gli allegati (fino a 50 MB ciascuno), **`Importa Backup`** ed **`Esporta Backup (.asigbackup)`**.
+- **`URL Relay` / `Porta Server Integrato` / Nomi**: consente di cambiare l'URL del server, cambiare la porta TCP del server integrato (riavvia automaticamente HTTPS sulla nuova porta), modificare i nomi visualizzati, fare **`Reset / Cambia Profilo`** (pulisce il profilo locale per tornare alla schermata iniziale) e **`Salva e Riconnetti`**.
+
+---
+
+## Passo 6 — Risoluzione Rapida Problemi
 
 - **`Impossibile raggiungere il relay`**:
   - Verifica che il container Docker o l'app sul PC Host sia accesa.
